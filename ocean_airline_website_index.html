@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ocean Airlines</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0B2545;--navy-2:#13315C;--teal:#0E7C86;--teal-dk:#0A6670;--teal-lt:#7FD8DD;--ink:#0B2545;--muted:#4D5E74;--line:#DCE4EC;--field:#B9C6D3;--tint:#E9F4F5;--sky:#93DEFD;--sun:#F7A94B;--coral:#F0705F;--lilac:#8A74C8;--mint:#2E9B6E;--sky-bg:#DDF2F7;--sun-bg:#FDEFD8;--coral-bg:#FCE4DF;--lilac-bg:#ECE7F7;--mint-bg:#DCF2E8;--teal-bg:#D8EFEF}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:var(--ink);background:#fff;font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:var(--teal)}
+a:hover{color:var(--navy)}
+h1,h2,h3,p{margin:0}
+h1{font-size:48px;line-height:1.1;font-weight:800;letter-spacing:-.02em;max-width:720px}
+h2{font-size:32px;line-height:1.2;font-weight:700;letter-spacing:-.01em}
+h3{font-size:20px;line-height:1.3;font-weight:700}
+svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;display:block}
+.chip{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.chip svg.i{width:26px;height:26px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 32px}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--teal)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 22px;border-radius:8px;font:600 15px/1 'Plus Jakarta Sans',system-ui,sans-serif;text-decoration:none;border:1.5px solid transparent;cursor:pointer;white-space:nowrap}
+.btn svg.i{width:18px;height:18px}
+.btn-primary{background:var(--teal);color:#fff}
+.btn-primary:hover{background:var(--teal-dk);color:#fff}
+.btn-outline{background:#fff;color:var(--navy);border-color:var(--navy)}
+.btn-outline:hover{background:var(--tint);color:var(--navy)}
+.btn-light{background:#fff;color:var(--navy)}
+.btn-light:hover{background:var(--tint);color:var(--navy)}
+
+/* Header */
+.nav{border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px 28px;flex-wrap:wrap;padding-top:16px;padding-bottom:16px}
+.wordmark{display:inline-flex;align-items:baseline;gap:6px;text-decoration:none;color:var(--navy);font-weight:800;letter-spacing:.14em;font-size:17px;text-transform:uppercase;white-space:nowrap}
+.wordmark span{color:var(--teal);font-weight:600}
+.wordmark:hover{color:var(--navy)}
+.nav-links{display:flex;align-items:center;gap:8px 22px;flex-wrap:wrap;list-style:none;margin:0;padding:0}
+.nav-links a{color:var(--navy);text-decoration:none;font-weight:500;font-size:15px}
+.nav-links a:hover{color:var(--teal);text-decoration:underline}
+.nav-right{display:flex;align-items:center;gap:20px}
+.nav-right .btn{height:40px;padding:0 18px}
+
+/* Hero */
+.hero{padding:72px 0 80px;background:linear-gradient(180deg,#E4F6F9 0%,#FFFFFF 75%)}
+.hero .sub{margin-top:18px;font-size:19px;color:var(--muted);max-width:600px}
+.search{margin-top:44px;border:1px solid var(--line);border-radius:16px;padding:24px;box-shadow:0 12px 32px rgba(11,37,69,.08);background:#fff}
+.seg{display:inline-flex;padding:4px;border:1px solid var(--line);border-radius:999px;background:#F7FAFC;margin-bottom:20px}
+.seg button{display:inline-flex;align-items:center;gap:8px;font:600 14px/1 'Plus Jakarta Sans',system-ui,sans-serif;color:var(--muted);background:transparent;border:0;border-radius:999px;height:36px;padding:0 18px;cursor:pointer}
+.seg button svg.i{width:16px;height:16px}
+.seg button[aria-pressed="true"]{background:var(--navy);color:#fff}
+.fields{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.field{display:flex;flex-direction:column;gap:6px;min-width:0}
+.field label{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--muted)}
+.field label svg.i{width:16px;height:16px;color:var(--teal)}
+.field input,.field select{height:48px;width:100%;min-width:0;border:1px solid var(--field);border-radius:8px;padding:0 14px;font:500 15px 'Plus Jakarta Sans',system-ui,sans-serif;color:var(--ink);background:#fff}
+.field input::placeholder{color:#7A8A9C}
+.field input:focus,.field select:focus,.seg button:focus-visible,.btn:focus-visible,a:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.search-foot{display:flex;justify-content:flex-end;margin-top:20px}
+.search-foot .btn{height:48px;padding:0 28px;font-size:16px}
+
+/* Sections */
+section{padding:80px 0}
+.sec-head{margin-bottom:36px}
+.sec-head p{margin-top:10px;color:var(--muted);font-size:17px;max-width:620px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.card{border:1px solid var(--line);border-radius:14px;padding:28px;display:flex;flex-direction:column;gap:12px}
+.card .chip{margin-bottom:8px}
+.card p{color:var(--muted);flex:1}
+.card a{font-weight:600;text-decoration:none;margin-top:8px}
+.card a:hover{text-decoration:underline}
+
+.manage-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.manage-list a{display:flex;align-items:center;gap:16px;border:1px solid var(--line);border-radius:12px;padding:16px 20px 16px 16px;color:var(--navy);font-weight:600;text-decoration:none;font-size:16px}
+.manage-list a .chip{width:44px;height:44px;border-radius:12px}
+.manage-list a .chip svg.i{width:22px;height:22px}
+.manage-list a .label{flex:1}
+.manage-list a .arrow{color:var(--teal);display:flex}
+.manage-list a:hover{background:var(--tint);color:var(--navy);text-decoration:none}
+
+.member{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}
+.member .sec-head{margin-bottom:24px}
+.member .text-link{font-weight:600;text-decoration:none}
+.platinum{background:linear-gradient(160deg,var(--navy) 0%,var(--navy-2) 100%);color:#fff;border-radius:20px;padding:36px;display:flex;flex-direction:column;gap:20px;position:relative;overflow:hidden}
+.platinum .tier{display:flex;align-items:center;gap:14px}
+.platinum .tier .chip{background:rgba(147,222,253,.16);color:var(--sky)}
+.platinum .eyebrow{color:var(--sky)}
+.platinum h3{font-size:28px;letter-spacing:-.01em}
+.perks{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:0}
+.perks li{display:flex;align-items:flex-start;gap:16px;padding:18px 0;border-top:1px solid rgba(255,255,255,.16)}
+.perks li:last-child{border-bottom:1px solid rgba(255,255,255,.16)}
+.perks .chip{width:42px;height:42px;border-radius:12px}
+.perks .chip svg.i{width:22px;height:22px}
+.perks .sun{background:rgba(247,169,75,.18);color:var(--sun)}
+.perks .mint{background:rgba(46,155,110,.25);color:#7FD9B0}
+.perks .body strong{display:block;font-size:17px;font-weight:700;margin-bottom:4px}
+.perks .body span{color:#C9D6E4;font-size:15px}
+.platinum .btn-light{align-self:flex-start;margin-top:4px}
+
+.cta{background:var(--sky-bg);padding:56px 0}
+.cta .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.cta .lead{display:flex;align-items:center;gap:18px}
+.cta h2{font-size:28px}
+
+.rainbow{display:grid;grid-template-columns:repeat(4,1fr);height:6px}
+.rainbow i{display:block}
+footer{background:var(--navy);color:#D6E2EE;padding:64px 0 32px}
+.foot-grid{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:32px}
+footer .wordmark{color:#fff}
+footer .wordmark span{color:var(--teal-lt)}
+footer .brand p{margin-top:14px;font-size:15px;color:#AFC1D4;max-width:260px}
+footer h4{margin:0 0 14px;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--teal-lt)}
+footer ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+footer ul a{color:#E6EEF6;text-decoration:none;font-size:15px}
+footer ul a:hover{color:#fff;text-decoration:underline}
+.copy{margin-top:48px;padding-top:24px;border-top:1px solid rgba(255,255,255,.14);font-size:14px;color:#AFC1D4}
+
+/* Narrow / half-width layouts */
+@media (max-width:900px){
+  h1{font-size:40px}
+  .wrap{padding:0 24px}
+  .fields{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cards{grid-template-columns:minmax(0,1fr)}
+  .member{grid-template-columns:minmax(0,1fr);gap:40px}
+  .foot-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .foot-grid .brand{grid-column:1/-1}
+}
+@media (max-width:620px){
+  h1{font-size:34px}
+  h2{font-size:26px}
+  .hero{padding:48px 0 56px}
+  .hero .sub{font-size:17px}
+  section{padding:56px 0}
+  .search{padding:18px}
+  .fields{grid-template-columns:minmax(0,1fr)}
+  .search-foot .btn{width:100%}
+  .manage-list{grid-template-columns:minmax(0,1fr)}
+  .platinum{padding:26px}
+  .foot-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .nav-links{gap:8px 16px}
+  .cta .lead{align-items:flex-start}
+}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="wordmark" href="#">Ocean <span>Airlines</span></a>
+    <div class="nav-right">
+      <ul class="nav-links">
+        <li><a href="#">Book</a></li>
+        <li><a href="#">Manage Trip</a></li>
+        <li><a href="#">Travel Info</a></li>
+        <li><a href="#">Membership</a></li>
+        <li><a href="#">Help</a></li>
+      </ul>
+      <a class="btn btn-outline" href="#">Sign In</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero" style="padding-bottom:80px">
+    <div class="wrap">
+      <p class="eyebrow">Ocean Airlines</p>
+      <h1 style="margin-top:14px">Travel with confidence, wherever your plans take you.</h1>
+      <p class="sub">Book flights, manage your reservation and get support in one place. Simple tools that keep every journey clear from departure to arrival.</p>
+
+      <form class="search" onsubmit="return false" aria-label="Flight search">
+        <div class="seg" role="group" aria-label="Trip type">
+          <button type="button" aria-pressed="true" data-trip="round"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9a8 8 0 0 1 15-2M20 15a8 8 0 0 1-15 2"/><path d="M19 3v4h-4M5 21v-4h4"/></svg>Round trip</button>
+          <button type="button" aria-pressed="false" data-trip="one"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12l19-7-7 19-3-8z"/></svg>One way</button>
+        </div>
+        <div class="fields">
+          <div class="field">
+            <label for="from"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12l19-7-7 19-3-8z"/></svg>From</label>
+            <input id="from" type="text" placeholder="City or airport" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="to"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>To</label>
+            <input id="to" type="text" placeholder="City or airport" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="dates" id="dates-label"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Dates</label>
+            <input id="dates" type="text" placeholder="Add dates" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="travelers"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 20a5 5 0 0 0-3-4.6"/></svg>Travelers</label>
+            <select id="travelers">
+              <option>1 traveler</option>
+              <option>2 travelers</option>
+              <option>3 travelers</option>
+              <option>4 travelers</option>
+              <option>5 or more</option>
+            </select>
+          </div>
+        </div>
+        <div class="search-foot">
+          <button class="btn btn-primary" type="submit"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Search flights</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Know before you go</h2>
+        <p>Helpful information to prepare for your trip.</p>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <div class="chip" style="background:var(--coral-bg);color:var(--coral)"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="10" r="1.6"/><circle cx="10" cy="6" r="1.6"/><circle cx="14" cy="6" r="1.6"/><circle cx="17" cy="10" r="1.6"/><path d="M12 12c-2.8 0-5 2.8-5 5 0 1.6 1.2 2.4 2.5 2.4 1 0 1.6-.5 2.5-.5s1.5.5 2.5.5c1.3 0 2.5-.8 2.5-2.4 0-2.2-2.2-5-5-5z"/></svg></div>
+          <h3>Traveling with pets</h3>
+          <p>Plan ahead for your companion's journey with information on traveling with pets.</p>
+          <a href="#">Learn more &rarr;</a>
+        </article>
+        <article class="card">
+          <div class="chip" style="background:var(--teal-bg);color:var(--teal)"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3h4v7h7v4h-7v7h-4v-7H3v-4h7z"/></svg></div>
+          <h3>Travel assistance and medical equipment</h3>
+          <p>Find out how we can help you prepare for a trip with assistance or medical equipment.</p>
+          <a href="#">Learn more &rarr;</a>
+        </article>
+        <article class="card">
+          <div class="chip" style="background:var(--sun-bg);color:var(--sun)"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="7" width="12" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M10 11v5M14 11v5"/></svg></div>
+          <h3>Baggage</h3>
+          <p>Review baggage information to get ready for your trip and know what to bring along.</p>
+          <a href="#">Learn more &rarr;</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Manage your trip</h2>
+      </div>
+      <ul class="manage-list">
+        <li><a href="#"><span class="chip" style="background:var(--lilac-bg);color:var(--lilac)"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v12H8l-4 4z"/></svg></span><span class="label">Add a note to your reservation</span><span class="arrow" aria-hidden="true"><svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
+        <li><a href="#"><span class="chip" style="background:var(--sky-bg);color:var(--teal)"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h3v9h7v3H6z"/></svg></span><span class="label">Choose seats</span><span class="arrow" aria-hidden="true"><svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
+        <li><a href="#"><span class="chip" style="background:var(--mint-bg);color:var(--mint)"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg></span><span class="label">Check in</span><span class="arrow" aria-hidden="true"><svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
+        <li><a href="#"><span class="chip" style="background:var(--sun-bg);color:var(--sun)"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-6 3 12 3-6h5"/></svg></span><span class="label">Flight status</span><span class="arrow" aria-hidden="true"><svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap member">
+      <div>
+        <div class="sec-head">
+          <h2>Membership levels and benefits</h2>
+          <p>Earn perks on every trip you take with Ocean Airlines.</p>
+        </div>
+        <a class="text-link" href="#">Compare membership levels &rarr;</a>
+      </div>
+      <article class="platinum">
+        <div class="tier">
+          <span class="chip"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 3 14.6 8.6 20.6 9.3 16.1 13.3 17.4 19.2 12 16.1 6.6 19.2 7.9 13.3 3.4 9.3 9.4 8.6"/></svg></span>
+          <div>
+            <p class="eyebrow">Featured level</p>
+            <h3>Platinum</h3>
+          </div>
+        </div>
+        <ul class="perks">
+          <li><span class="chip sun"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></svg></span><div class="body"><strong>Priority service</strong><span>Faster access to our service team when you need help.</span></div></li>
+          <li><span class="chip mint"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 16h18v-5l-2-5H5l-2 5z"/><circle cx="7" cy="16" r="2"/><circle cx="17" cy="16" r="2"/></svg></span><div class="body"><strong>Partner rental car savings</strong><span>Benefits with partner rental car companies when you travel.</span></div></li>
+        </ul>
+        <a class="btn btn-light" href="#">Learn about Platinum</a>
+      </article>
+    </div>
+  </section>
+
+  <section class="cta" style="padding:56px 0">
+    <div class="wrap">
+      <div class="lead">
+        <span class="chip" style="background:#fff;color:var(--teal)"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.4A8 8 0 1 1 21 12z"/></svg></span>
+        <h2>Questions about your upcoming trip?</h2>
+      </div>
+      <a class="btn btn-primary" href="#">Contact us</a>
+    </div>
+  </section>
+</main>
+
+<div class="rainbow" aria-hidden="true"><i style="background:var(--teal)"></i><i style="background:var(--sky)"></i><i style="background:var(--sun)"></i><i style="background:var(--coral)"></i></div>
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="brand">
+        <a class="wordmark" href="#">Ocean <span>Airlines</span></a>
+        <p>Travel with confidence, wherever your plans take you.</p>
+      </div>
+      <nav>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#">About Ocean Airlines</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Newsroom</a></li>
+        </ul>
+      </nav>
+      <nav>
+        <h4>Help</h4>
+        <ul>
+          <li><a href="#">Contact us</a></li>
+          <li><a href="#">Travel information</a></li>
+          <li><a href="#">Flight status</a></li>
+        </ul>
+      </nav>
+      <nav>
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="#">Privacy</a></li>
+          <li><a href="#">Terms of use</a></li>
+          <li><a href="#">Accessibility</a></li>
+        </ul>
+      </nav>
+    </div>
+    <p class="copy">&copy; 2026 Ocean Airlines. All rights reserved.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var btns=document.querySelectorAll('.seg button');
+  var label=document.getElementById('dates-label');
+  var dates=document.getElementById('dates');
+  btns.forEach(function(b){
+    b.addEventListener('click',function(){
+      btns.forEach(function(x){x.setAttribute('aria-pressed','false')});
+      b.setAttribute('aria-pressed','true');
+      var one=b.getAttribute('data-trip')==='one';
+      label.lastChild.textContent=one?'Departure':'Dates';
+      dates.placeholder=one?'Add date':'Add dates';
+    });
+  });
+  document.querySelectorAll('a[href="#"]').forEach(function(a){
+    a.addEventListener('click',function(e){e.preventDefault()});
+  });
+})();
+</script>
+</body>
+</html>
